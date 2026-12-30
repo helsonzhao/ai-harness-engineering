@@ -1,0 +1,91 @@
+# ARCHITECTURE.md — Executable Full-Stack Architecture Charter
+
+> L2 architectural baseline. Every rule follows a five-part structured format (Rule, Trigger, Positive Example, Negative Example, Enforcement) wired directly to static checkers in `packages/tooling/src/` and scoped L3 screen/module docs.
+
+## 0. Three-Layer Unidirectional Dependencies & L3 Handoff
+- **Intra-Module Three-Layer Flow**: Delivery/UI Layer (client `screens/components/hooks` · server `delivery/`) -> Pure Logic & Use-Case Layer (`application/` + `model/` or `domain/`, zero UI/framework/DB SDK imports) <- Data Adapter Layer (client `data/` or `repositories/` · server `infrastructure/`).
+- **On-Demand L3 Loading**: Before editing any module, read its root `README.md` and top-of-file `// Ref:` pointers, loading only the bound screen PRD, interactive canvas `#screen-XX` anchor, and screen TRD.
+
+---
+
+### ARCH-01: Zero Low-Level I/O SDKs in UI & Pure Logic
+- **Rule**: UI and pure logic layers must never directly import low-level I/O SDKs (`react-native-appwrite`, `node-appwrite`, `@supabase/supabase-js`, `axios`, `expo-sqlite`); pure logic layers must never import UI frameworks (`react`, `react-native`, `expo-*`).
+- **Trigger**: Creating or editing source files in `src/app/`, `components/`, `domain/`, or `model/`.
+- **Positive Example**:
+  ```typescript
+  import { IdentifyCandidate } from '@project/contracts';
+  export function isConfirmedMatch(c: IdentifyCandidate): boolean { return c.confidence >= 0.72; }
+  ```
+- **Negative Example**:
+  ```typescript
+  import { Databases } from 'react-native-appwrite'; // [VIOLATION]
+  ```
+- **Enforcement**: `packages/tooling/src/arch-check.ts` (`ARCH-01` & `ARCH-02`)
+
+---
+
+### ARCH-02: Public Entrypoint Isolation Across Modules
+- **Rule**: All cross-module imports (across `src/contexts/<name>/` or `src/features/<name>/`) must go strictly through the target module's root `index.ts`; deep imports into private subdirectories are forbidden.
+- **Trigger**: Importing components, hooks, use cases, or domain types from another module.
+- **Positive Example**:
+  ```typescript
+  import { useCollectionStore, RarityPolicy } from '@/contexts/collection';
+  ```
+- **Negative Example**:
+  ```typescript
+  import { sqliteRepo } from '@/contexts/collection/repositories/SqliteRepo'; // [VIOLATION]
+  ```
+- **Enforcement**: `packages/tooling/src/arch-check.ts` (`ARCH-03-DEEP-CONTEXT-IMPORT`)
+
+---
+
+### ARCH-03: Single Source of Truth State & Explicit Phase Machine
+- **Rule**: State containers store only raw canonical entities and an explicit phase union (`phase: 'IDLE' | 'LOADING' | 'ACTIVE'`). Never store derivable counts, scattered boolean flags, or mutable top-level `let/var` module variables.
+- **Trigger**: Designing client stores, async workflows, or account-switch reset logic.
+- **Positive Example**:
+  ```typescript
+  export const selectOccupiedCount = (s: RoomState) =>
+    s.phase === 'ACTIVE' ? Object.keys(s.seatsByIndex).length : 0;
+  ```
+- **Negative Example**:
+  ```typescript
+  let globalLastRoomId: string | null = null; // [VIOLATION] mutable top-level state
+  ```
+- **Enforcement**: `packages/tooling/src/arch-check.ts` (`STATE-01-MODULE-MUTABLE-VAR`)
+
+---
+
+### ARCH-04: Zero Hardcoded User Copy & Color Literals
+- **Rule**: Never embed raw user-visible strings outside `t('namespace.key')` in UI components or alerts; always read colors from semantic theme tokens.
+- **Trigger**: Writing or updating client `.tsx` views and notification calls.
+- **Positive Example**:
+  ```tsx
+  <Text>{t('discoveries.empty_hint')}</Text>
+  ```
+- **Negative Example**:
+  ```tsx
+  <Text>No discoveries recorded yet</Text>
+  ```
+- **Enforcement**: `packages/tooling/src/check-i18n.ts` (`I18N-01-HARDCODED-JSX-TEXT`) · `packages/tooling/src/check-ui-tokens.ts` (`UI-01-HARDCODED-COLOR`)
+
+---
+
+### ARCH-05: Schema-as-Code & Field Reconciliation
+- **Rule**: Never create or alter tables manually in a cloud console. Every queried or sorted database field must be pre-declared in the repository schema manifest (e.g. `apps/server/src/manifest.ts` or migrations).
+- **Trigger**: Adding or modifying database collections, attributes, indexes, or queries.
+- **Positive Example**:
+  ```typescript
+  Query.equal('city', canonicalCity(rawInput))
+  ```
+- **Negative Example**:
+  ```typescript
+  Query.equal('location_city_name', 'Shenzhen') // [VIOLATION] undeclared field
+  ```
+- **Enforcement**: `packages/tooling/src/check-schema-usage.ts` (`SCHEMA-01-UNDECLARED-FIELD`)
+
+---
+
+### ARCH-06: File Granularity Cap & Source Context Cleanliness
+- **Rule**: Enforce **300-line warning / 450-line hard cap** per business source file. Never commit commented-out dead code or vague names; after refactoring, clean up broken doc links and unused exports.
+- **Trigger**: Authoring, splitting, or finishing changes to any `.ts/.tsx` source file.
+- **Enforcement**: `.agents/rules/code-cleanliness.md` · `.agents/rules/completion-check.md` · `npm run check:gates` (`ARCH-06-FILE-TOO-LONG`) · `npm run check:hygiene`

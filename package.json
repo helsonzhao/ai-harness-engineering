@@ -1,0 +1,39 @@
+{
+  "name": "@ai-harness/starter-kit",
+  "version": "2.3.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Official Companion Code & Reusable Control Suite for 'The Art of AI Harness Engineering'",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helsonzhao/ai-harness-engineering.git"
+  },
+  "homepage": "https://github.com/helsonzhao/ai-harness-engineering#readme",
+  "bugs": {
+    "url": "https://github.com/helsonzhao/ai-harness-engineering/issues"
+  },
+  "scripts": {
+    "generate:context": "node scripts/scaffold-context.ts",
+    "sync:adapters": "node scripts/sync-agent-adapters.ts",
+    "verify:lock": "node scripts/verify-features-lock.ts",
+    "worktree:boot": "node scripts/boot-worktree-sandbox.ts",
+    "logs:query": "node scripts/query-telemetry.ts",
+    "store:cdp-draft": "node scripts/cdp-store-submit.ts",
+    "verify:release": "node scripts/verify-release-readiness.ts",
+    "check:arch": "npx tsx packages/tooling/src/arch-check.ts",
+    "check:i18n": "npx tsx packages/tooling/src/check-i18n.ts",
+    "check:ui-tokens": "node packages/tooling/src/check-ui-tokens.ts",
+    "check:zod-json": "node packages/tooling/src/check-zod-json.ts",
+    "check:schema": "node packages/tooling/src/check-schema-usage.ts",
+    "check:hygiene": "node packages/tooling/src/doc-gardener.ts",
+    "check:gates": "node packages/tooling/src/run-gates.ts",
+    "test:sim": "node test/simulations/example-5d-sim.ts",
+    "test:eval": "node test/evals/eval-benchmark.ts --self-test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

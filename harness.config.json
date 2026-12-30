@@ -1,0 +1,18 @@
+{
+  "paths": {
+    "uiRoots": ["apps/mobile/src", "apps/web/src", "src"],
+    "themeDirs": ["src/theme/", "theme/tokens", "theme.css"],
+    "sourceRoots": ["apps", "src", "packages"],
+    "excludeDirs": ["node_modules", ".git", "dist", "build", ".expo", ".next", "superpowers", "archive", "packages/tooling"]
+  },
+  "limits": {
+    "warnLines": 300,
+    "maxLines": 450
+  },
+  "enabledGates": [
+    "ui-tokens",
+    "zod-json",
+    "file-lines",
+    "doc-hygiene"
+  ]
+}

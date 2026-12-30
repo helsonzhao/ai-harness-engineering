@@ -1,0 +1,34 @@
+# <PROJECT_NAME> Global Collaboration Router (AGENTS.md — Keep Under 100 Lines)
+> Monorepo Layout: <CLIENT_DIR> (Client) · <SERVER_DIR> (Server) · <CONTRACTS_DIR> (Shared API Contracts)
+> Tooling: `packages/tooling` (AST static gates & hygiene scanner) · `scripts` (scaffolding & runtime helpers)
+> Multi-Agent Sync & Template Updates: Run `npm run sync:adapters` (`scripts/sync-agent-adapters.ts`; supports `--from-template <dir>` to incrementally sync shared rules/skills/gates without touching business code) to generate `CLAUDE.md` / `GEMINI.md` / `.claude/skills/` / `.cursor/rules/`
+> Language Preference: Specify your team's preferred chat/comment language here if different from English.
+
+## 1. Zero-Tolerance Prohibitions
+- **[P0-SYNC]** Never modify application source code before syncing upstream docs and `<CONTRACTS_DIR>` via `sync-upstream` when altering existing business rules, UI interactions, or cross-stack fields.
+- **[P0-ARCH]** Scaffold new modules via script; cross-module imports must go exclusively through target root `index.ts`; UI and pure logic layers must never import low-level DB/network SDKs (`<FORBIDDEN_IO_SDKS>`); single-file cap is 300-line warn / 450-line hard limit.
+- **[P0-STATE]** Store only canonical raw entities and explicit phase union types in state containers; never store derivable counts, scattered booleans, or mutable top-level `let/var` module caches.
+- **[P0-I18N]** Never hardcode user-visible copy or raw color literals inside UI components or alerts; always read from `t('ns.key')` and semantic theme tokens.
+- **[P0-DEBUG]** On test failures or runtime errors, never blindly edit code before collecting runtime log evidence and writing a failing reproduction test; after ~3 stalled attempts, run `git restore <file-path>` and suggest switching agents or escalating to a stronger reasoning model in a fresh session.
+- **[P0-RISK]** `packages/tooling/`, `test/simulations/sim-harness.ts`, `<CONTRACTS_DIR>`, and `<SCHEMA_MANIFEST>` are protected `R3/R4` paths—never edit without explicit developer authorization.
+- **[P0-GIT]** Never run `git commit` or `git push` without explicit developer confirmation.
+
+## 2. Action-Triggered Routing Table (L1 -> L2 Rules -> Scoped L3 Docs)
+Triage scope before starting: **Lightweight tasks** (`R0/R1` single-module copy tweaks, minor style fixes, reversible local bugs) edit directly and pass completion gates; **Heavyweight tasks** (`R2–R4` new screens, shared contracts, DB schemas, core state machines) follow upstream design and specs below. Never bulk-read unrelated L3 screen docs:
+| Action Trigger | Required L2 Rule / Skill Entrypoint (and L3 Handoff) |
+| :--- | :--- |
+| Product scoping, OSS scouting, UI prototypes, or TRD design | `.agents/skills/product-design/` · `github-reuse-scout/` · `ui-design-system/` · `architecture-design/` · `brainstorming/` |
+| Changing existing business rules, UX flows, or API fields | `.agents/skills/sync-upstream/SKILL.md` (sync PRD/TRD & contracts before editing code) |
+| Creating or editing modules, layers, or state transitions | `ARCHITECTURE.md` · `.agents/rules/code-cleanliness.md` (then read target screen PRD/TRD via module `README.md`) |
+| Implementing client layout and visual styles | `docs/design/` design system & target `#screen-XX` anchor in interactive canvas (never read entire multi-page HTML) |
+| Updating shared contracts or database schemas | `<CONTRACTS_DIR>` & `<SCHEMA_MANIFEST>` (never edit tables manually in cloud console) |
+| Multi-session planning or parallel subagent delivery | `.agents/skills/spec-plan/SKILL.md` · `task-relay/SKILL.md` (check active `progress.md` first) |
+| UI acceptance review or debugging failing tests / runtime bugs | `.agents/skills/prd-acceptance/SKILL.md` · `scientific-debugging/SKILL.md` |
+
+## 3. Mandatory Completion Gates
+After the final file edit and before claiming completion, re-run every applicable gate (Exit Code 0) and append the three-point checklist from `.agents/rules/completion-check.md`:
+1. `npm run check:gates` — Unified config-driven gate engine (`harness.config.json` + `run-gates.ts`: UI tokens, Zod JSON parsing, file line caps, doc links, harness lock); supplement with `check:arch` / `check:i18n` / `check:schema` as configured.
+2. `npm run check:hygiene` — Standalone repository hygiene check (`[DOC-DRIFT]`, `[HARNESS-LOCK-DRIFT]`, `[DEAD-EXPORT]`) if the unified runner is not enabled.
+3. `npm run typecheck && npm run test:unit` — Full-stack type checking and zero-I/O pure-logic unit tests.
+4. `npm run test:sim` — Live-backend integration suite for server endpoints or persistence changes (no tautological updates).
+5. `.agents/skills/prd-acceptance/SKILL.md` — Mandatory before reporting UI or screen completion: 4-point logic robustness audit, 4-zone viewport `File:Line` check, and independent read-only adversarial diff review.
