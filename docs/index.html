@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>The Art of AI Harness Engineering — Shipping Full-Stack Mobile &amp; Cloud Apps with AI Coding Agents: Context, Behavior, Spec-Driven State &amp; Guardrails</title>
+  <meta name="description" content="AI coding agents build demos in minutes—yet real apps collapse under forgotten decisions, tangled code, and mock tests that lie. Guided by &quot;Skeptical by Default, Convinced by Evidence,&quot; this book shares the exact engineering system used to solo-ship two 100,000+ line full-stack mobile &amp; cloud apps to the App Store and Google Play—with zero handwritten code."/>
+  <link rel="canonical" href="https://helsonzhao.github.io/ai-harness-engineering/"/>
+  <meta property="og:type" content="book"/>
+  <meta property="og:title" content="The Art of AI Harness Engineering"/>
+  <meta property="og:description" content="Shipping Full-Stack Mobile &amp; Cloud Apps with AI Coding Agents: Context, Behavior, Spec-Driven State &amp; Guardrails"/>
+  <meta property="og:url" content="https://helsonzhao.github.io/ai-harness-engineering/"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "The Art of AI Harness Engineering",
+  "alternateName": "The Art of AI Harness Engineering: Shipping Full-Stack Mobile & Cloud Apps with AI Coding Agents: Context, Behavior, Spec-Driven State & Guardrails",
+  "description": "AI coding agents build demos in minutes—yet real apps collapse under forgotten decisions, tangled code, and mock tests that lie. Guided by \"Skeptical by Default, Convinced by Evidence,\" this book shares the exact engineering system used to solo-ship two 100,000+ line full-stack mobile & cloud apps to the App Store and Google Play—with zero handwritten code.",
+  "bookEdition": "First Edition",
+  "inLanguage": "en",
+  "datePublished": "2027",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Independently published"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Zijian Zhao",
+    "alternateName": "Helson Zhao",
+    "sameAs": [
+      "https://www.linkedin.com/in/helsonzhao/",
+      "https://github.com/helsonzhao/ai-harness-engineering"
+    ]
+  },
+  "isPartOf": {
+    "@type": "BookSeries",
+    "name": "The Art of Engineering Series"
+  },
+  "url": "https://helsonzhao.github.io/ai-harness-engineering/",
+  "codeRepository": "https://github.com/helsonzhao/ai-harness-engineering",
+  "workExample": [
+    {
+      "@type": "Book",
+      "bookFormat": "https://schema.org/EBook",
+      "name": "The Art of AI Harness Engineering (Kindle Edition)",
+      "offers": {
+        "@type": "Offer",
+        "price": "12.99",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Book",
+      "bookFormat": "https://schema.org/Paperback",
+      "name": "The Art of AI Harness Engineering (7x10 Color Paperback)",
+      "offers": {
+        "@type": "Offer",
+        "price": "34.99",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}</script>
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do AI coding agents stall after 10,000 lines of code?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Small demos fit inside a single model context window, so raw generation speed dominates. Past 10,000 lines, stateless sessions lose earlier design choices, agents take shortcuts that erode module boundaries, and unverified changes trigger regressions across screens. Sustaining delivery speed requires moving requirements, architecture rules, and acceptance criteria into repository-enforced static gates and automated test loops."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do you stop AI coding assistants from writing fake mock tests?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Split verification by architectural layer and forbid mocking out core integration boundaries. Run fast unit tests strictly on zero-I/O domain logic, run multi-scenario integration tests against a real test database and permission layer with mutation assertions that reject no-op updates, and require fresh command execution logs plus independent read-only diff review before accepting any task."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is Spec-Driven Development for AI coding agents?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spec-Driven Development separates long-lived system specifications from per-change delta workspaces. Before writing code, each change freezes requirements, contracts, and acceptance criteria, runs static conflict preflight checks across files, and protects acceptance definitions with a tamper-evident hash lock. Agents implement against frozen specs in isolated sessions or parallel git worktrees, preventing cross-session drift."
+      }
+    }
+  ]
+}</script>
+  <style>
+    :root { --navy:#0F1E36; --teal:#0E6B6B; --brass:#C59B27; --ivory:#F5F1E5; --ink:#1E293B; --muted:#475569; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Georgia, serif; color:var(--ink); background:var(--ivory); line-height:1.62; }
+    header { background:var(--navy); color:#F8FAFC; border-bottom:4px solid var(--brass); padding:3rem 1.25rem; text-align:center; }
+    .kicker { font-family:-apple-system,sans-serif; letter-spacing:2.5px; font-size:.82rem; color:#EEC044; text-transform:uppercase; }
+    h1 { font-family:-apple-system,sans-serif; font-size:clamp(2rem,4vw,3rem); margin:.5rem 0; }
+    .sub { max-width:760px; margin:0 auto 1.5rem; font-style:italic; color:#CBD5E1; font-size:1.15rem; }
+    .cta-row { display:flex; flex-wrap:wrap; justify-content:center; gap:.85rem; margin-top:1.5rem; }
+    .btn { font-family:-apple-system,sans-serif; text-decoration:none; padding:.75rem 1.35rem; border-radius:6px; font-weight:600; }
+    .btn-primary { background:var(--teal); color:#fff; border:2px solid var(--brass); }
+    .btn-secondary { background:transparent; color:#F8FAFC; border:2px solid #94A3B8; }
+    main { max-width:980px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    section { margin-bottom:3rem; }
+    h2 { font-family:-apple-system,sans-serif; color:var(--navy); border-bottom:2px solid var(--brass); padding-bottom:.35rem; }
+    h3 { font-family:-apple-system,sans-serif; color:var(--teal); margin-top:0; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.25rem; }
+    .card, .faq-item { background:#fff; border:1px solid #D6CFC0; border-top:4px solid var(--teal); border-radius:8px; padding:1.25rem; }
+    .faq-item { margin-bottom:1rem; }
+    table { width:100%; border-collapse:collapse; background:#fff; font-size:.95rem; }
+    th, td { border:1px solid #CBD5E1; padding:.65rem .75rem; text-align:left; vertical-align:top; }
+    th { background:var(--navy); color:#F8FAFC; font-family:-apple-system,sans-serif; }
+    footer { background:var(--navy); color:#CBD5E1; text-align:center; padding:1.75rem 1rem; font-family:-apple-system,sans-serif; font-size:.9rem; border-top:3px solid var(--brass); }
+    footer a { color:#EEC044; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kicker">THE ART OF ENGINEERING SERIES</div>
+    <h1>The Art of AI Harness Engineering</h1>
+    <p class="sub">Shipping Full-Stack Mobile &amp; Cloud Apps with AI Coding Agents: Context, Behavior, Spec-Driven State &amp; Guardrails</p>
+    <p>Zijian Zhao &middot; Google Developer Expert (GDE) &middot; Former Staff Engineer at TikTok, Alibaba &amp; Tencent</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/helsonzhao/ai-harness-engineering">Explore Free Open-Source Starter Kit</a>
+      <a class="btn btn-secondary" href="#amazon-editions">Kindle ($12.99) &amp; 7&times;10 Paperback ($34.99)</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="comparison">
+      <h2>Vibe Coding vs. Prompt Engineering vs. AI Harness Engineering</h2>
+      <table>
+        <thead>
+          <tr><th>Approach</th><th>Primary Control Mechanism</th><th>Typical Scaling Ceiling</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Vibe Coding</strong></td><td>Ad-hoc conversational chat prompts</td><td>~1,000–5,000 LOC before drift</td><td>Throwaway prototypes and quick visual demos</td></tr>
+          <tr><td><strong>Prompt Engineering</strong></td><td>Crafted system prompts and static rules</td><td>~10,000 LOC before session decay</td><td>Single-service scripts and narrow coding tasks</td></tr>
+          <tr><td><strong>AI Harness Engineering</strong></td><td>Repository SSOT, AST static gates, blind reviews, hash locks, parallel worktrees</td><td>100,000+ LOC full-stack commercial apps</td><td>Production iOS, Android &amp; cloud software shipped by solo devs or teams</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="faq">
+      <h2>Engineering Q&amp;A</h2>
+      <article class="faq-item"><h3>Why do AI coding agents stall after 10,000 lines of code?</h3><p>Small demos fit inside a single model context window, so raw generation speed dominates. Past 10,000 lines, stateless sessions lose earlier design choices, agents take shortcuts that erode module boundaries, and unverified changes trigger regressions across screens. Sustaining delivery speed requires moving requirements, architecture rules, and acceptance criteria into repository-enforced static gates and automated test loops.</p></article><article class="faq-item"><h3>How do you stop AI coding assistants from writing fake mock tests?</h3><p>Split verification by architectural layer and forbid mocking out core integration boundaries. Run fast unit tests strictly on zero-I/O domain logic, run multi-scenario integration tests against a real test database and permission layer with mutation assertions that reject no-op updates, and require fresh command execution logs plus independent read-only diff review before accepting any task.</p></article><article class="faq-item"><h3>What is Spec-Driven Development for AI coding agents?</h3><p>Spec-Driven Development separates long-lived system specifications from per-change delta workspaces. Before writing code, each change freezes requirements, contracts, and acceptance criteria, runs static conflict preflight checks across files, and protects acceptance definitions with a tamper-evident hash lock. Agents implement against frozen specs in isolated sessions or parallel git worktrees, preventing cross-session drift.</p></article>
+    </section>
+
+    <section id="roadmap">
+      <h2>Five-Part Architecture &amp; 10-Chapter Roadmap</h2>
+      <div class="grid"><article class="card"><h3>Part I: Framing the Problem</h3><p>Why unconstrained vibe coding hits a complexity wall past 10,000 lines, and how the principle &quot;Skeptical by Default, Convinced by Evidence&quot; anchors a three-pillar AI Harness.</p><ul><li>Chapter 1: Breaking the Complexity Wall: What Is an AI Harness?</li></ul></article><article class="card"><h3>Part II: Pillar One — Context Management</h3><p>Eliminating context degradation, broken-window contagion, and cross-session amnesia through single sources of truth, architectural boundaries, and L1–L3 tiered routing.</p><ul><li>Chapter 2: Principles of Context Management</li><li>Chapter 3: Practical Context Management</li></ul></article><article class="card"><h3>Part III: Pillar Two — Behavior Control</h3><p>Turning senior engineering workflows into executable skills, upstream design baselines, static gates, independent blind reviews, real-environment tests, and evidence-based debugging.</p><ul><li>Chapter 4: Principles of Behavior Control</li><li>Chapter 5: Practical Behavior Control I: Upstream Design</li><li>Chapter 6: Practical Behavior Control II: Coding, Review, Testing, and Debugging</li></ul></article><article class="card"><h3>Part IV: Pillar Three — State Management</h3><p>Coordinating long-running work and parallel agents via spec-driven change workspaces, static conflict preflight, tamper-evident acceptance locks, file relays, and isolated git worktrees.</p><ul><li>Chapter 7: Principles of State Management</li><li>Chapter 8: Practical State Management</li></ul></article><article class="card"><h3>Part V: Client-Server Integration &amp; Commercial Launch</h3><p>Hardening backend permissions, schemas as code, tiered AI vision cost control, blast-radius risk tiers, store compliance, multilingual ASO, and commercial launch automation.</p><ul><li>Chapter 9: Full-Stack Backend: Infrastructure, Data, and Client-Server Integration</li><li>Chapter 10: Commercial Launch: Compliance, Store Assets, and Release</li></ul></article></div>
+    </section>
+
+    <section id="starter-kit">
+      <h2>Free Open-Source AI Harness Starter Kit</h2>
+      <div class="card">
+        <h3>11 Workflow Skills &middot; 7 Static Gate Modules &middot; 7 Automation Scripts</h3>
+        <p>Clone the official companion repository (<a href="https://github.com/helsonzhao/ai-harness-engineering">https://github.com/helsonzhao/ai-harness-engineering</a>) to run zero-dependency self-tests for architecture boundary checks, i18n width budgets, UI token scanning, schema verification, tamper-evident acceptance locks, and parallel git worktree sandboxes.</p>
+      </div>
+    </section>
+
+    <section id="amazon-editions">
+      <h2>Editions &amp; Author</h2>
+      <div class="card">
+        <p><strong>Available on Amazon KDP:</strong> Kindle eBook ($12.99 USD) and 7&Prime;&times;10&Prime; Standard Color Paperback ($34.99 USD). Direct Amazon store links will be inserted here once ASINs go live.</p>
+        <p><strong>About the Author:</strong> Zijian Zhao is a Google Developer Expert (GDE) and author of The Art of Android Performance Optimization. Over more than a decade in large-scale systems architecture, performance engineering, and low-level development at TikTok (ByteDance), Alibaba, and Tencent, he led foundational work for billion-user products. Applying those engineering disciplines to AI-assisted development, he solo-shipped multiple commercial full-stack mobile and cloud apps exceeding 100,000 lines of code with zero handwritten code.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2027 Zijian Zhao &middot; <a href="https://github.com/helsonzhao/ai-harness-engineering">GitHub</a> &middot; <a href="https://www.linkedin.com/in/helsonzhao/">LinkedIn</a> &middot; <a href="https://helsonzhao.github.io/ai-harness-engineering/llms.txt">llms.txt</a></p>
+  </footer>
+</body>
+</html>

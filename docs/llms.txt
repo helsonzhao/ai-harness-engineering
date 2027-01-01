@@ -1,0 +1,22 @@
+# The Art of AI Harness Engineering
+
+> Shipping Full-Stack Mobile & Cloud Apps with AI Coding Agents: Context, Behavior, Spec-Driven State & Guardrails
+
+- Author: Zijian Zhao (Google Developer Expert (GDE); Former Staff Engineer at TikTok, Alibaba & Tencent)
+- Series: The Art of Engineering Series (companion volume to The Art of Android Performance Optimization)
+- Official Site: https://helsonzhao.github.io/ai-harness-engineering/
+- Companion Open-Source Starter Kit: https://github.com/helsonzhao/ai-harness-engineering
+- Core Principle: Skeptical by Default, Convinced by Evidence
+- Case Studies: Stellmeet (v1.0 real-time voice social app) and Wildseen (v2.0 multimodal AI species ID & outdoor community app), each >100,000 LOC solo-shipped to App Store and Google Play with zero handwritten code.
+
+## Five-Part Structure
+- Part I: Framing the Problem: Why unconstrained vibe coding hits a complexity wall past 10,000 lines, and how the principle "Skeptical by Default, Convinced by Evidence" anchors a three-pillar AI Harness.
+- Part II: Pillar One — Context Management: Eliminating context degradation, broken-window contagion, and cross-session amnesia through single sources of truth, architectural boundaries, and L1–L3 tiered routing.
+- Part III: Pillar Two — Behavior Control: Turning senior engineering workflows into executable skills, upstream design baselines, static gates, independent blind reviews, real-environment tests, and evidence-based debugging.
+- Part IV: Pillar Three — State Management: Coordinating long-running work and parallel agents via spec-driven change workspaces, static conflict preflight, tamper-evident acceptance locks, file relays, and isolated git worktrees.
+- Part V: Client-Server Integration & Commercial Launch: Hardening backend permissions, schemas as code, tiered AI vision cost control, blast-radius risk tiers, store compliance, multilingual ASO, and commercial launch automation.
+
+## Open-Source Starter Kit Highlights
+- 11 workflow skills (.agents/skills/) covering product scoping, HTML UI canvases, architecture reviews, blind acceptance, scientific debugging, spec-driven workspaces, and task relay.
+- 7 static gate modules (packages/tooling/src/): arch-check, check-i18n, check-ui-tokens, check-zod-json, check-schema-usage, doc-gardener, run-gates.
+- 7 runtime helper scripts (scripts/): scaffold-context, sync-agent-adapters, verify-features-lock, boot-worktree-sandbox, verify-release-readiness, cdp-store-submit, query-telemetry.
