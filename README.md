@@ -5,6 +5,8 @@
 > **Official open-source companion repository for *The Art of AI Harness Engineering* (shared by both the English and Chinese editions).**
 > Every workflow skill, rule file, static gate, and runtime script in this repository was forged during real-world commercial app delivery (anchored by `Stellmeet` and `Wildseen` and continuously refined across subsequent production apps) to force AI coding agents to produce reliable, maintainable software. Treat this kit as a reusable seed library—trim it to your stack and keep harvesting your own rules, skills, and gates over time.
 
+> **Book & Official Site:** [*The Art of AI Harness Engineering: Shipping Full-Stack Mobile & Cloud Apps with AI Coding Agents*](https://helsonzhao.github.io/ai-harness-engineering/) (Part of *The Art of Engineering Series*, by Zijian Zhao — Kindle eBook & 7"×10" Color Paperback on Amazon KDP; store links will be added upon ASIN publication).
+
 ## 1. Module Inventory (Core Essentials vs. Optional Advanced Modules)
 
 The kit contains **11 workflow skills**, **7 static gate modules** (`packages/tooling/src/`), **7 runtime helper scripts** (`scripts/`), **2 agent rules**, **3 starter templates**, **1 unified config**, and **3 verification/eval suites**, organized along the book's four engineering sections:
